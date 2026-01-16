@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="admin">
+  <div class="container">
+    <div class="nav">
+      <div class="title">Admin Dashboard</div>
+      <a class="link" href="/">Client</a>
+      <a class="link" id="logoutBtn" href="javascript:void(0)">Logout</a>
+    </div>
+    <div class="card">
+      <div class="row">
+        <select id="filterPriority" class="input">
+          <option value="">All Priorities</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+        <select id="filterStatus" class="input">
+          <option value="">All Statuses</option>
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="title">Tickets</div>
+      <div id="adminTickets" class="list"></div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

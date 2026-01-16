@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Smart Helpdesk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="index">
+  <div class="container">
+    <div class="nav">
+      <div class="title">The Smart Helpdesk</div>
+      <a class="link" id="adminLink" href="/admin">Admin</a>
+      <a class="link" id="logoutBtn" href="javascript:void(0)">Logout</a>
+    </div>
+    <div class="card">
+      <div class="title">Submit a Ticket</div>
+      <div class="row">
+        <input id="title" class="input" placeholder="Title">
+      </div>
+      <div class="row">
+        <textarea id="description" class="input" rows="6" placeholder="Describe your issue"></textarea>
+      </div>
+      <button id="submitBtn" class="btn mt12">Submit</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="title">My Tickets</div>
+      <div id="myTickets" class="list"></div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
