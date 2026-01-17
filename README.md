@@ -1,52 +1,151 @@
-# The Smart Helpdesk
+# Smart Helpdesk
 
-## Overview
-- full-stack helpdesk web app
-- Clients submit tickets; AI classifies priority and suggests solutions
-- Admins manage and resolve tickets
+AI-Assisted Helpdesk & Ticketing System
+
+---
+
+##  Overview
+
+Smart Helpdesk is a full-stack ticketing application that allows users to submit support requests and receive intelligent AI-assisted suggestions. Built with **Python** and **FastAPI** on the backend, and designed to integrate with modern frontend tools.
+
+This is a real-world project demonstrating:
+✔ Authentication + role-based access  
+✔ REST API design  
+✔ Database modeling with PostgreSQL  
+✔ AI classification & assistance via OpenAI-style interface  
+✔ Modular, clean backend architecture  
+
+---
+
+## Features
+
+### AI Assistance
+- Automatic ticket classification (Low / Medium / High)
+- Intelligent suggestion of first steps
+
+### User Roles
+- **Client** — create & track tickets
+- **Admin** — manage, update, resolve tickets
+
+### Ticket Lifecycle
+- Create tickets with relevant info
+- Update status
+- Automatic priority evaluation
+
+---
 
 ## Tech Stack
-- Frontend: HTML5, CSS3, Vanilla JS
-- Backend: FastAPI, SQLAlchemy, JWT
-- Database: PostgreSQL
-- AI: Pluggable provider (OpenAI, Oracle stub)
 
-## Setup
-- Prerequisites: Python 3.11+, Node not required, Docker for Postgres
-- Start Postgres: `docker compose -f docker/postgres.yml up -d`
-- Create and activate virtualenv in `smart-helpdesk/backend`
-- Install: `pip install -r requirements.txt`
-- Copy `.env.example` to `.env` and set values (never commit `.env`)
-  - Set `DATABASE_URL`
-  - Set `JWT_SECRET`
-  - Set `AI_PROVIDER`
-  - If `AI_PROVIDER=openai`, set `OPENAI_API_KEY`
-  - Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` for automatic seeding
-  - Optionally set `CLIENT_USERNAME` and `CLIENT_PASSWORD` to seed a client
-- Run API: `uvicorn backend.app.main:app --port 8001 --reload`
-- Open:
-  - Client: http://localhost:8001/
-  - Login: http://localhost:8001/login
-  - Admin: http://localhost:8001/admin
+| Layer | Technology |
+|-------|------------|
+| Backend | FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Auth | JWT (JSON Web Tokens) |
+| AI | Pluggable AI provider (OpenAI, Oracle etc.) |
+| Deployment | Coming soon |
 
-## Roles
-- Client: login, submit tickets, view own tickets
-- Admin: login, view all tickets, filter by priority/status, update status
+---
 
-## API
-- POST /auth/login
-- POST /tickets
-- GET /tickets/me
-- GET /tickets
-- PATCH /tickets/{id}/status
+## Project Structure
 
-## Security
-- JWT-based auth
-- Password hashing with bcrypt
-- Input validation with Pydantic
-- SQLAlchemy ORM
-- CORS configured
+```
+smart-helpdesk/
+├── backend/                  # Python API
+│   ├── app/
+│   │   ├── ai/               # AI abstraction layer
+│   │   ├── api/              # API routes
+│   │   ├── core/             # Configuration
+│   │   ├── db/               # Database setup
+│   │   ├── models/           # SQLAlchemy models
+│   │   ├── schemas/          # Pydantic schemas
+│   │   ├── services/         # Business logic
+│   │   └── static/           # Static admin UI
+│   └── requirements.txt
+├── docker/                   # Docker configs
+├── .gitignore
+└── README.md
+```
 
-## Notes
-- AI output validated; fallback to Medium priority and default suggestion if invalid
-- Admin and client credentials are provided via `.env`; do not publish secrets in source control
+---
+
+## Getting Started
+
+### Prerequisites
+
+✔ Python 3.10+  
+✔ PostgreSQL  
+✔ Git  
+✔ Optional: Docker
+
+---
+
+### Clone
+
+```bash
+git clone https://github.com/Xhoba-Mngeni/smart-helpdesk.git
+cd smart-helpdesk/backend
+```
+
+---
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate  # macOS/Linux
+venv\Scripts\activate     # Windows PowerShell
+```
+
+---
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### Environment Variables
+
+Copy:
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env` with your own secrets:
+```
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DB
+AI_PROVIDER=openai
+OPENAI_API_KEY=your_key
+```
+
+---
+
+### Run
+
+```bash
+uvicorn app.main:app --reload
+```
+
+---
+
+## API Endpoints
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST   | /auth/signup | Create a user |
+| POST   | /auth/login  | Login |
+| GET    | /tickets     | List tickets |
+| POST   | /tickets     | Create ticket |
+| PATCH  | /tickets/:id | Update ticket |
+
+---
+
+## Author 
+
+Xhoba Bukho Mngeni
+
+---
